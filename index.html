@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kibersport Turniri — 7 Dekabr | 103-Maktab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-effects" aria-hidden="true">
+    <div class="bg-grid"></div>
+    <div class="glow glow-primary"></div>
+    <div class="glow glow-secondary"></div>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>CYBER<span class="accent">103</span></span>
+      </a>
+      <span class="status-pill">
+        <span class="pulse"></span>
+        Ro'yxat va stavkalar ochiq
+      </span>
+    </div>
+  </header>
+
+  <main class="hero">
+    <div class="container hero-content">
+      <div class="eyebrow">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+        </svg>
+        <span>Katta Kibersport Chempionati</span>
+      </div>
+
+      <h1 class="hero-title">
+        Kibersport <span class="title-gradient">Turniri 2026</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Eng kuchli o'yinchilar bir arenada to'planadi. Jamoalarni qo'llab-quvvatlang,
+        o'z prognozingizni bildiring va katta g'alabalarga guvoh bo'ling.
+      </p>
+
+      <div class="hero-actions">
+        <button type="button" class="btn-bet" id="openBetModal">
+          <span>Stavka qo'yish</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+
+      <section class="cards-grid" aria-label="Turnir ma'lumotlari">
+        <article class="info-card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <rect x="3" y="4" width="18" height="18" rx="3" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="card-label">Sana</span>
+            <h2 class="card-value">7 dekabr</h2>
+          </div>
+        </article>
+
+        <article class="info-card">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M12 21s-6.5-5.6-6.5-11.2a6.5 6.5 0 1 1 13 0C18.5 15.4 12 21 12 21Z" />
+              <circle cx="12" cy="9.8" r="2.3" />
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="card-label">Joy</span>
+            <h2 class="card-value">103-maktab</h2>
+          </div>
+        </article>
+
+        <article class="info-card info-card--highlight">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+              <path d="M8 21h8M12 17v4" />
+              <path d="M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+              <path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3" />
+            </svg>
+          </div>
+          <div class="card-body">
+            <span class="card-label">Sovrin</span>
+            <h2 class="card-value">1000$</h2>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© 2026 CYBER103 Kibersport Turniri</span>
+      <span>7 dekabr · 103-maktab</span>
+    </div>
+  </footer>
+
+  <dialog class="bet-modal" id="betModal" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="modal-tag">Jonli prognoz</span>
+          <h3 id="modalTitle">Stavka qo'yish</h3>
+        </div>
+        <button type="button" class="modal-close" id="closeBetModal" aria-label="Yopish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form class="bet-form" id="betForm">
+        <label class="field">
+          <span>Ismingiz</span>
+          <input type="text" name="player" placeholder="Masalan: Azizbek" required />
+        </label>
+
+        <label class="field">
+          <span>Favorit jamoa</span>
+          <select name="team" required>
+            <option value="" disabled selected>Jamoani tanlang</option>
+            <option value="Blue Wolves">Blue Wolves (1.85x)</option>
+            <option value="Cyber Titans">Cyber Titans (2.10x)</option>
+            <option value="103 Legends">103 Legends (1.95x)</option>
+            <option value="Nova Five">Nova Five (2.40x)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Stavka miqdori ($)</span>
+          <input type="number" name="amount" min="1" max="1000" value="10" required />
+        </label>
+
+        <button type="submit" class="btn-bet btn-bet--full">Tasdiqlash</button>
+        <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <script>
+    const betModal = document.getElementById("betModal");
+    const openBtn = document.getElementById("openBetModal");
+    const closeBtn = document.getElementById("closeBetModal");
+    const betForm = document.getElementById("betForm");
+    const feedback = document.getElementById("formFeedback");
+
+    openBtn.addEventListener("click", () => {
+      feedback.textContent = "";
+      feedback.classList.remove("is-success");
+      betModal.showModal();
+    });
+
+    closeBtn.addEventListener("click", () => betModal.close());
+
+    betModal.addEventListener("click", (event) => {
+      if (event.target === betModal) betModal.close();
+    });
+
+    betForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const formData = new FormData(betForm);
+      const name = formData.get("player");
+      const team = formData.get("team");
+      const amount = formData.get("amount");
+
+      feedback.textContent = `${name}, "${team}" jamoasiga ${amount}$ stavkangiz qabul qilindi!`;
+      feedback.classList.add("is-success");
+      betForm.reset();
+    });
+  </script>
+</body>
+</html>
